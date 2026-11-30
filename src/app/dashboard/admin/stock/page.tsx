@@ -3,6 +3,7 @@ import { createClient } from '@/lib/supabase/server'
 import { saveDeliveryFee, saveShopItem } from '@/app/actions/shop'
 import { getDeliveryFee } from '@/lib/shop'
 import { ActionForm, SubmitButton } from '@/components/ActionForm'
+import { ShopItemImageUpload } from '@/components/ShopItemImageUpload'
 import { Badge, Card, SectionTitle, inputClass, labelClass } from '@/components/ui'
 import { MENU_CATEGORIES } from '@/lib/menu-categories'
 import type { ShopItem } from '@/types'
@@ -42,6 +43,7 @@ export default async function StockPage() {
       <SectionTitle>Add a cut</SectionTitle>
       <Card className="p-4">
         <ItemForm />
+        <p className="mt-2 text-xs text-slate-500">Save the cut first, then upload its image from the cut&apos;s card below.</p>
       </Card>
 
       <SectionTitle>Your cuts ({items.length})</SectionTitle>
@@ -52,6 +54,7 @@ export default async function StockPage() {
               <span className="font-bold">{i.name}</span>
               {!i.is_active ? <Badge color="slate">Hidden</Badge> : i.stock_kg < 0.5 ? <Badge color="red">Sold out</Badge> : <Badge color="green">{i.stock_kg} kg left</Badge>}
             </div>
+            <ShopItemImageUpload itemId={i.id} itemName={i.name} image={i.image} />
             <ItemForm item={i} />
           </Card>
         ))}

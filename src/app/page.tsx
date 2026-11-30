@@ -102,10 +102,13 @@ export default async function Home() {
                         <h3 className="font-display font-semibold text-base uppercase tracking-wide text-slate-500 mb-1">{sec.name}</h3>
                         <div className="md:columns-2 gap-10">
                           {sec.items.map((i) => (
-                            <div key={i.id} className="break-inside-avoid flex justify-between gap-3 py-2 border-b border-slate-200 text-[15px]">
-                              <span>
-                                {i.name}
-                                <small className="block text-slate-500">{price(i.price_per_kg)}</small>
+                            <div key={i.id} className="break-inside-avoid flex items-center justify-between gap-3 py-2 border-b border-slate-200 text-[15px]">
+                              <span className="flex min-w-0 items-center gap-3">
+                                {i.image && <Image src={i.image} alt="" width={64} height={48} className="h-12 w-16 shrink-0 rounded-sm object-cover" />}
+                                <span>
+                                  {i.name}
+                                  <small className="block text-slate-500">{price(i.price_per_kg)}</small>
+                                </span>
                               </span>
                               <AddToCart name={i.name} />
                             </div>

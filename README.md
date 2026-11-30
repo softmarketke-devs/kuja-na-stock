@@ -65,7 +65,7 @@ supabase/archive/   old scripts, history only: never run
 
 ## Run it
 
-1. In Supabase → SQL Editor, run all of `supabase/schema.sql`. It works on a new project and on one that already has an older version of this database, and it is safe to run again. It also deletes the old butchery / supplier / carrier data, so take a backup first (Database → Backups).
+1. In Supabase → SQL Editor, run all of `supabase/schema.sql`. It works on a new project and on one that already has an older version of this database, and it is safe to run again. It also deletes the old butchery / supplier / carrier data, so take a backup first (Database → Backups). On an existing deployment, run `supabase/product_images.sql` instead to enable admin product-image uploads without rerunning the full schema.
 2. In Supabase → Authentication → URL configuration, add `http://localhost:3000/auth/confirm` and `https://big-premium-cuts.vercel.app/auth/confirm`, and set Site URL to the production address.
 3. Copy `.env.example` to `.env.local` and fill it in.
 4. `npm install`, then `npm run dev`.
